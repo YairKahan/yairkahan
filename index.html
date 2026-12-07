@@ -116,6 +116,12 @@ html[data-theme="dark"] .icon-btn .moon,html[data-theme="light"] .icon-btn .sun{
 @keyframes blink{50%{opacity:.25}}
 .vp{position:absolute;bottom:14px;left:14px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(10,12,16,.6);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff}
 .vp svg{width:14px;height:14px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.snd{position:absolute;top:50px;left:8px;z-index:2;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(10,12,16,.7);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* label for screen readers; the icon sits in the corner so it never covers the burned-in captions */
+.snd svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.snd .spk{fill:currentColor}
+.snd[aria-pressed="false"] .on,.snd[aria-pressed="true"] .off{display:none}
+.lens2 video{cursor:pointer}
 .vp[aria-pressed="true"] .ps,.vp[aria-pressed="false"] .pl{display:none}
 
 .tune{position:relative;z-index:3;margin-top:-46px}
@@ -417,6 +423,7 @@ html[data-theme="dark"] .glowc{background:radial-gradient(circle,rgba(142,193,23
       <figure class="lens lens2">
         <video muted loop playsinline preload="none" poster="assets/hero-parents.jpg" data-src="assets/hero-parents.mp4" aria-label="קטע מתוך ההרצאה להורים, עם כתוביות"></video>
         <figcaption class="rec"><i aria-hidden="true"></i>ההרצאה להורים</figcaption>
+        <button class="snd" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5z"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>הפעלת סאונד</span></button>
       </figure>
     </div>
     </div>
@@ -855,6 +862,20 @@ html[data-theme="dark"] .glowc{background:radial-gradient(circle,rgba(142,193,23
       else if (!v.paused) v.pause();
     }); }, { rootMargin: '160px 0px' });
     vids.forEach(function (v) { io.observe(v); });
+  })();
+
+  /* ---------- parents-lecture clip: sound on tap (browsers only autoplay muted) ---------- */
+  (function () {
+    var b = document.getElementById('snd'); if (!b) return;
+    var v = b.parentNode.querySelector('video'), t = b.querySelector('span');
+    function toggle() {
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+      var on = v.muted;
+      v.muted = !on;
+      if (on) { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); t.textContent = on ? 'השתקה' : 'הפעלת סאונד';
+    }
+    b.addEventListener('click', toggle); v.addEventListener('click', toggle);
   })();
 
   /* ---------- a soft light that follows the pointer (desktop only) ---------- */

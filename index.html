@@ -284,7 +284,6 @@ html[data-theme="dark"] .seg input:checked+span{color:#0F1214}
 .atext .ethic{font-size:16px;color:var(--muted);margin-top:14px}
 /* phones: the three clips become a row you can swipe (two in view, the third peeks in) */
 @media(max-width:600px){.lenses{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:auto;margin-inline:-20px;padding:0 20px 8px}.lenses::-webkit-scrollbar{display:none}.lenses .lens{flex:0 0 43%;scroll-snap-align:start}}
-.reel .snd{top:10px}
 
 /* ---------- questions ---------- */
 .faq{max-width:840px;margin:0 auto;border-top:1px solid var(--line2)}
@@ -415,6 +414,7 @@ footer nav a:hover{color:var(--pale)}
       </figure>
       <figure class="lens lens2 reel">
         <video muted loop playsinline preload="none" poster="assets/reel-fitness.jpg" data-src="assets/reel-fitness.mp4" aria-label="סרטון קצר: למה כל כך קשה לחזור לכושר? עם כתוביות"></video>
+        <figcaption class="rec"><i aria-hidden="true"></i>פרפקציוניזם וכושר</figcaption>
         <button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5z"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>הפעלת סאונד</span></button>
       </figure>
     </div>

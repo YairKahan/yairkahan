@@ -280,6 +280,8 @@ html[data-theme="dark"] .seg input:checked+span{color:#0F1214}
 .creds li{text-wrap:balance}
 .atext p{font-size:clamp(19px,1.95vw,24px);line-height:1.75;color:var(--ink);max-width:31em;margin:0 auto 14px;text-wrap:pretty}
 .atext .ethic{font-size:16px;color:var(--muted);margin-top:22px}
+.reel{flex:none;width:min(330px,80vw);margin:40px auto 0}
+.reel .snd{top:10px}
 
 /* ---------- questions ---------- */
 .faq{max-width:840px;margin:0 auto;border-top:1px solid var(--line2)}
@@ -588,6 +590,10 @@ footer nav a:hover{color:var(--pale)}
       <p class="rv">בהרצאות אני הכי אוהב את השאלות. כשמישהו מרים יד ושואל "רגע, אז למה זה קורה לי?", אני יודע שההרצאה עבדה.</p>
       <p class="ethic rv">אין לי רישיון לטפל או לאבחן, ולכן אני מעביר הרצאות העשרה בלבד.</p>
     </div>
+    <figure class="lens lens2 reel rv">
+      <video muted loop playsinline preload="none" poster="assets/reel-fitness.jpg" data-src="assets/reel-fitness.mp4" aria-label="סרטון קצר: למה כל כך קשה לחזור לכושר? עם כתוביות"></video>
+      <button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5z"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>הפעלת סאונד</span></button>
+    </figure>
   </div>
 </section>
 
@@ -701,18 +707,22 @@ footer nav a:hover{color:var(--pale)}
     vids.forEach(function (v) { io.observe(v); });
   })();
 
-  /* ---------- parents-lecture clip: sound on tap (browsers only autoplay muted) ---------- */
+  /* ---------- clips with sound (parents lecture, fitness reel): sound on tap (browsers only autoplay muted) ---------- */
   (function () {
-    var b = document.getElementById('snd'); if (!b) return;
-    var v = b.parentNode.querySelector('video'), t = b.querySelector('span');
-    function toggle() {
-      if (!v.getAttribute('src')) v.src = v.dataset.src;
-      var on = v.muted;
-      v.muted = !on;
-      if (on) { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-      b.setAttribute('aria-pressed', on ? 'true' : 'false'); t.textContent = on ? 'השתקה' : 'הפעלת סאונד';
-    }
-    b.addEventListener('click', toggle); v.addEventListener('click', toggle);
+    var btns = Array.prototype.slice.call(document.querySelectorAll('.snd'));
+    function set(b, on) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('span').textContent = on ? 'השתקה' : 'הפעלת סאונד'; }
+    btns.forEach(function (b) {
+      var v = b.parentNode.querySelector('video');
+      function toggle() {
+        if (!v.getAttribute('src')) v.src = v.dataset.src;
+        var on = v.muted;
+        if (on) btns.forEach(function (o) { if (o !== b) { o.parentNode.querySelector('video').muted = true; set(o, false); } });   /* one voice at a time */
+        v.muted = !on;
+        if (on) { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        set(b, on);
+      }
+      b.addEventListener('click', toggle); v.addEventListener('click', toggle);
+    });
   })();
 
   /* ---------- hero: a living film (Higgsfield, Kling 4.0). Scrolling dives into the glass brain, flies on

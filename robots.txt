@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yairkahan.co.il/sitemap.xml

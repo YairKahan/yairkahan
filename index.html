@@ -130,15 +130,6 @@ html[data-theme="dark"] .top .btn-sig{color:#0F1214}
 .pin+.iz>.intro{position:sticky;top:0;z-index:3;min-height:100svh;display:flex;flex-direction:column;justify-content:center;visibility:hidden;opacity:0;transform-origin:50% 35vh}
 .isub{font-size:clamp(21px,2.15vw,29px);line-height:1.6;font-weight:500;max-width:29em;margin:0 auto;color:var(--ink);text-wrap:pretty}
 .rule{display:block;width:150px;height:1.5px;background:var(--sig);margin:32px auto}
-.feat{display:inline-flex;align-items:center;gap:14px;padding:10px 14px 10px 16px;max-width:460px;text-align:right;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:inherit;text-decoration:none;transition:border-color .25s,box-shadow .25s}
-.feat img{width:56px;height:56px;border-radius:6px;object-fit:cover;flex:none}
-.feat small{display:block;font-size:14px;font-weight:700;color:var(--sig-t)}
-.feat b{display:block;font-size:17px;font-weight:700;line-height:1.3}
-.feat svg{width:20px;height:20px;flex:none;margin-inline-start:auto;fill:none;stroke:var(--sig);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover){.feat:hover{border-color:var(--sig);box-shadow:0 14px 30px -20px rgba(59,125,181,.55)}}
-/* two equal entries: parents and organisations, so no one reads the site as "for parents only" */
-.feats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.feats .feat{flex:1 1 300px;max-width:400px}
 .lenses{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:34px auto 0;width:min(820px,100%)}
 .lens{position:relative;flex:1 1 0;aspect-ratio:4/5;border-radius:10px;overflow:hidden;margin:0;background:var(--navy);box-shadow:0 26px 54px -30px rgba(15,26,40,.6)}
 .lens video{width:100%;height:100%;object-fit:cover}
@@ -336,7 +327,6 @@ footer nav a:hover{color:var(--pale)}
 }
 @media(max-width:420px){
   .hcopy .ctas{flex-direction:column;align-items:stretch;width:min(300px,100%)}
-  .feat{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -396,10 +386,6 @@ footer nav a:hover{color:var(--pale)}
   <div class="wrap">
     <p class="isub rv">אני יאיר כהאן, בוגר תואר ראשון במדעי המוח, בלימודי לתואר שני בנוירופסיכולוגיה באוניברסיטה העברית וסרן במילואים. בהרצאות אני מדבר על המוח והנפש שלנו, בשפה פשוטה, ונותן כלים מהמחקר העדכני.</p>
     <span class="rule rv" aria-hidden="true"></span>
-    <div class="feats">
-      <a class="feat rv" href="#lec-parents"><img src="assets/lec-parents.jpg" alt="" width="56" height="56" loading="lazy"><span><small>הורים · ועדי הורים</small><b>להורים: המוח המתבגר בעידן המסכים וה AI</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-      <a class="feat rv" href="#lec-perf"><img src="assets/lec-perf.jpg" alt="" width="56" height="56" loading="lazy"><span><small>ארגונים</small><b>פרפקציוניזם: כשטעות קטנה מרגישה כמו סכנה</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-    </div>
     <div class="lenses rv">
 <figure class="lens">
         <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" data-src="assets/hero.mp4" aria-label="יאיר כהאן מרצה מול קהל"></video>

@@ -94,8 +94,8 @@ html[data-theme="dark"] .top .btn-sig{color:#0F1214}
 
 /* ---------- hero: a living film; scrolling dives into it ---------- */
 .hero{position:relative;height:100svh;background:var(--navy)}
-/* pinned (hero.js): 90svh of dive into the brain, then 80svh flying into the light where the site waits */
-.hero.pin{height:calc(100svh + 170svh)}
+/* pinned (hero.js): 60svh of dive into the brain, then 45svh flying into the light where the site waits */
+.hero.pin{height:calc(100svh + 105svh)}
 .glow{position:absolute;inset:0;z-index:2;pointer-events:none;visibility:hidden}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff;isolation:isolate}
 .film{position:absolute;inset:0;transform-origin:50% 72%}
@@ -123,10 +123,10 @@ html[data-theme="dark"] .top .btn-sig{color:#0F1214}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
 
 /* ---------- intro: centred, like the opening paragraph under a portrait ---------- */
-.intro{position:relative;z-index:1;background:var(--bg);padding:clamp(70px,9vw,118px) 0 clamp(60px,8vw,104px);text-align:center}
+.intro{position:relative;z-index:1;background:var(--bg);padding:clamp(56px,6.5vw,88px) 0 clamp(44px,5.5vw,72px);text-align:center}
 /* pinned: the intro sits inside the light at the end of the dive (sticky, so it never slides), and emerges from it */
-.pin+.iz{margin-top:-180svh}
-.pin+.iz::after{content:"";display:block;height:80svh}
+.pin+.iz{margin-top:-145svh}
+.pin+.iz::after{content:"";display:block;height:45svh}
 .pin+.iz>.intro{position:sticky;top:0;z-index:3;min-height:100svh;display:flex;flex-direction:column;justify-content:center;visibility:hidden;opacity:0;transform-origin:50% 35vh}
 .isub{font-size:clamp(21px,2.15vw,29px);line-height:1.6;font-weight:500;max-width:29em;margin:0 auto;color:var(--ink);text-wrap:pretty}
 .rule{display:block;width:150px;height:1.5px;background:var(--sig);margin:32px auto}
@@ -136,7 +136,10 @@ html[data-theme="dark"] .top .btn-sig{color:#0F1214}
 .feat b{display:block;font-size:17px;font-weight:700;line-height:1.3}
 .feat svg{width:20px;height:20px;flex:none;margin-inline-start:auto;fill:none;stroke:var(--sig);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.feat:hover{border-color:var(--sig);box-shadow:0 14px 30px -20px rgba(59,125,181,.55)}}
-.lenses{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:46px auto 0;width:min(600px,100%)}
+/* two equal entries: parents and organisations, so no one reads the site as "for parents only" */
+.feats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.feats .feat{flex:1 1 300px;max-width:400px}
+.lenses{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:34px auto 0;width:min(820px,100%)}
 .lens{position:relative;flex:1 1 0;aspect-ratio:4/5;border-radius:10px;overflow:hidden;margin:0;background:var(--navy);box-shadow:0 26px 54px -30px rgba(15,26,40,.6)}
 .lens video{width:100%;height:100%;object-fit:cover}
 .lens::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.5));z-index:1;pointer-events:none}
@@ -156,51 +159,50 @@ html[data-theme="dark"] .top .btn-sig{color:#0F1214}
 .snd[aria-pressed="false"] .on,.snd[aria-pressed="true"] .off{display:none}
 
 /* ---------- three columns with geometric marks ---------- */
-.stats{background:var(--band);padding:clamp(52px,6.5vw,86px) 0;text-align:center}
+.stats{background:var(--band);padding:clamp(34px,4vw,56px) 0;text-align:center}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:960px;margin:0 auto}
 .num{display:flex;flex-direction:column;align-items:center}
-.num .ico{width:clamp(54px,6vw,74px);height:auto;margin-bottom:14px}
-.num b{font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(42px,5.4vw,74px);line-height:1;color:var(--ink);display:block}
+.num .ico{width:clamp(42px,4.2vw,56px);height:auto;margin-bottom:10px}
+.num b{font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(36px,4.2vw,58px);line-height:1;color:var(--ink);display:block}
 .num>span{font-size:clamp(17px,1.7vw,20px);color:var(--ink2);font-weight:600;margin-top:6px}
-.venues{margin-top:30px;color:var(--sig-t);font-weight:700;font-size:clamp(18px,1.8vw,22px)}
+.venues{margin-top:18px;color:var(--sig-t);font-weight:700;font-size:clamp(18px,1.8vw,22px)}
 
 /* ---------- section heads: round mark, tall heading, one blue line ---------- */
 section{position:relative;scroll-margin-top:var(--barh)}
-.sec{padding:clamp(66px,8.5vw,116px) 0}
+.sec{padding:clamp(46px,5.4vw,76px) 0}
 .band{background:var(--band)}
-.shead{text-align:center;margin-bottom:clamp(34px,4.5vw,58px)}
-.sico{width:46px;height:46px;margin:0 auto 18px;border-radius:50%;background:var(--sig);color:#fff;display:grid;place-items:center}
+.shead{text-align:center;margin-bottom:clamp(24px,3vw,38px)}
+.sico{width:40px;height:40px;margin:0 auto 12px;border-radius:50%;background:var(--sig);color:#fff;display:grid;place-items:center}
 html[data-theme="dark"] .sico{color:#0F1214}
 .sico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-h2.t{font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(40px,5.3vw,70px);line-height:1.12;letter-spacing:.3px;color:var(--ink);text-wrap:balance}
-.lead{font-weight:700;font-size:clamp(20px,2vw,26px);color:var(--sig);letter-spacing:-.2px;margin-top:10px;text-wrap:balance}
+h2.t{font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(34px,4.2vw,56px);line-height:1.12;letter-spacing:.3px;color:var(--ink);text-wrap:balance}
+.lead{font-weight:700;font-size:clamp(18px,1.7vw,22px);color:var(--sig);letter-spacing:-.2px;margin-top:10px;text-wrap:balance}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
-/* ---------- lectures: each one a centred band ---------- */
-#lectures{padding-bottom:0}
-.lec{position:relative;padding:clamp(52px,6.5vw,88px) 0;text-align:center;scroll-margin-top:var(--barh);transition:opacity .4s}
-.lec:nth-child(odd){background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
-.lec>*{max-width:900px;margin-inline:auto}
+/* ---------- lectures: centred cards, two per row on a computer (an open card takes the whole row) ---------- */
+.lecs{display:grid;gap:18px;max-width:1120px;margin:0 auto}
+@media(min-width:900px){.lecs{grid-template-columns:1fr 1fr;grid-auto-flow:row dense;align-items:start}.lec.open{grid-column:1/-1}}
+.lec{position:relative;padding:clamp(16px,1.8vw,24px) clamp(16px,1.8vw,24px) clamp(20px,2vw,26px);text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;scroll-margin-top:calc(var(--barh) + 12px);transition:opacity .4s}
 .lec.dim{opacity:.5}
 .lec h3{font-size:inherit;font-weight:inherit}
-.lmedia{position:relative;aspect-ratio:16/5;border-radius:10px;overflow:hidden;background:#FAF7F6;margin-bottom:30px}
+.lmedia{position:relative;aspect-ratio:16/6;max-height:250px;border-radius:8px;overflow:hidden;background:#FAF7F6;margin:0 auto 16px}
 .lmedia video,.lmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 html[data-theme="dark"] .lmedia video{opacity:.86}
 .lec .head{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0}
 .lec .head>span:nth-child(2){display:flex;flex-direction:column;align-items:center}
 .lec .ix{font-family:var(--disp);font-stretch:75%;font-size:19px;color:var(--sig-t);letter-spacing:2px;margin-bottom:4px}
-.lec .ttl{order:1;display:block;font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(33px,4.1vw,56px);line-height:1.14;color:var(--ink);text-wrap:balance}
-.lec .tagl{order:2;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700;font-size:clamp(19px,1.9vw,24px);color:var(--sig);margin-top:10px}
-.lec .hook{order:3;display:block;font-size:clamp(19px,1.85vw,23px);color:var(--ink2);margin-top:14px;max-width:32em;text-wrap:pretty}
+.lec .ttl{order:1;display:block;font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(26px,2.5vw,36px);line-height:1.14;color:var(--ink);text-wrap:balance}
+.lec .tagl{order:2;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700;font-size:clamp(16px,1.4vw,19px);color:var(--sig);margin-top:8px}
+.lec .hook{order:3;display:block;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--ink2);margin-top:8px;max-width:32em;text-wrap:pretty}
 .lec .fit{display:none;font-size:14px;font-weight:700;padding:2px 10px;border-radius:4px;background:var(--sig);color:#fff}
 html[data-theme="dark"] .lec .fit{color:#0F1214}
 .lec.match .fit{display:inline-block}
-.lec .pm{margin-top:26px;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--sig);color:var(--sig);display:grid;place-items:center;font-size:26px;line-height:1;transition:transform .5s var(--ease),background .3s,color .3s}
+.lec .pm{margin-top:14px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--sig);color:var(--sig);display:grid;place-items:center;font-size:26px;line-height:1;transition:transform .5s var(--ease),background .3s,color .3s}
 .lec .head:hover .pm{background:var(--sig);color:#fff}
 .lec.open .pm{transform:rotate(45deg);background:var(--sig);color:#fff}
 html[data-theme="dark"] .lec .head:hover .pm,html[data-theme="dark"] .lec.open .pm{color:#0F1214}
-.lec .body{margin-top:34px;text-align:right;display:grid;grid-template-columns:1.25fr .75fr;gap:10px 30px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3.2vw,36px)}
+.lec .body{margin-top:20px;text-align:right;display:grid;grid-template-columns:1.25fr .75fr;gap:10px 30px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3.2vw,36px)}
 .lec .body[hidden]{display:none}
 .lec .body.reveal{animation:burst .9s var(--ease) both}
 @keyframes burst{from{clip-path:circle(0% at var(--cx,50%) var(--cy,0%))}to{clip-path:circle(160% at var(--cx,50%) var(--cy,0%))}}
@@ -246,7 +248,7 @@ html[data-theme="dark"] .lec .head:hover .pm,html[data-theme="dark"] .lec.open .
 /* ---------- matcher ---------- */
 .match-box{max-width:1000px;margin:0 auto;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:1.1fr .9fr;gap:30px;text-align:right}
 .q{font-weight:700;margin:0 0 10px}
-.q+.seg{margin-bottom:22px}
+.q+.seg{margin-bottom:18px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
@@ -255,7 +257,7 @@ html[data-theme="dark"] .lec .head:hover .pm,html[data-theme="dark"] .lec.open .
 html[data-theme="dark"] .seg input:checked+span{color:#0F1214}
 .seg input:focus-visible+span{outline:2px solid var(--sig);outline-offset:3px}
 .opts{display:grid;gap:8px}
-.opt{text-align:right;padding:13px 16px;border-radius:6px;border:1.5px solid var(--line2);font-size:17px;transition:border-color .25s,background .25s}
+.opt{text-align:right;padding:10px 14px;border-radius:6px;border:1.5px solid var(--line2);font-size:16px;transition:border-color .25s,background .25s}
 .opt:hover{border-color:var(--sig)}
 .opt[aria-pressed="true"]{background:var(--soft);border-color:var(--sig)}
 .res{margin-top:18px;padding:16px;border-radius:6px;border-inline-start:3px solid var(--sig);background:var(--soft)}
@@ -263,30 +265,31 @@ html[data-theme="dark"] .seg input:checked+span{color:#0F1214}
 .res b{display:block;font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:26px;line-height:1.2;margin:2px 0 4px}
 .res p{font-size:16px;color:var(--ink2)}
 .res .btn{margin-top:12px}
-.phone{border:1px solid var(--line2);border-radius:18px;background:var(--bg);padding:16px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:340px;align-self:start}
+.phone{border:1px solid var(--line2);border-radius:18px;background:var(--bg);padding:16px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:300px;align-self:start}
 .ph-h{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2)}
 .ph-h i{width:10px;height:10px;border-radius:50%;background:var(--wa);flex:none}
 .bubble{align-self:end;background:color-mix(in srgb,var(--wa) 14%,var(--card));border:1px solid color-mix(in srgb,var(--wa) 32%,transparent);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px;white-space:pre-wrap;min-height:64px}
 .bubble.typing::after{content:"";display:inline-block;width:2px;height:1em;background:var(--sig);vertical-align:-2px;margin-inline-start:2px;animation:blink 1s steps(2) infinite}
 .ph-a{display:flex;gap:8px;flex-wrap:wrap}
-.sharew{text-align:center;margin-top:26px}
+.sharew{text-align:center;margin-top:18px}
 .share{font-size:17px;font-weight:600;color:var(--sig-t);text-underline-offset:5px}
 
 /* ---------- about: portrait in a circle, name, credentials in blue ---------- */
 #about{text-align:center}
-.me{width:clamp(190px,21vw,236px);aspect-ratio:1/1;margin:0 auto 26px;border-radius:50%;overflow:hidden;background:#DCE4EC;box-shadow:0 0 0 10px var(--band)}
+.me{width:clamp(150px,14vw,180px);aspect-ratio:1/1;margin:0 auto 20px;border-radius:50%;overflow:hidden;background:#DCE4EC;box-shadow:0 0 0 10px var(--band)}
 .me img{display:block;width:100%;height:100%;object-fit:cover}
 .creds{list-style:none;display:grid;gap:4px;margin:14px auto 0;max-width:40em;font-weight:700;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:var(--sig);letter-spacing:-.2px}
 .creds li{text-wrap:balance}
 .atext p{font-size:clamp(19px,1.95vw,24px);line-height:1.75;color:var(--ink);max-width:31em;margin:0 auto 14px;text-wrap:pretty}
-.atext .ethic{font-size:16px;color:var(--muted);margin-top:22px}
-.reel{flex:none;width:min(330px,80vw);margin:40px auto 0}
+.atext .ethic{font-size:16px;color:var(--muted);margin-top:14px}
+/* phones: the three clips become a row you can swipe (two in view, the third peeks in) */
+@media(max-width:600px){.lenses{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:auto;margin-inline:-20px;padding:0 20px 8px}.lenses::-webkit-scrollbar{display:none}.lenses .lens{flex:0 0 43%;scroll-snap-align:start}}
 .reel .snd{top:10px}
 
 /* ---------- questions ---------- */
 .faq{max-width:840px;margin:0 auto;border-top:1px solid var(--line2)}
 .faq details{border-bottom:1px solid var(--line2)}
-.faq summary{list-style:none;cursor:pointer;padding:22px 4px;font-weight:700;font-size:clamp(19px,1.9vw,22px);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary{list-style:none;cursor:pointer;padding:16px 4px;font-weight:700;font-size:clamp(19px,1.9vw,22px);display:flex;justify-content:space-between;gap:16px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-family:var(--disp);font-size:28px;font-weight:400;line-height:1;color:var(--sig);transition:transform .4s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
@@ -298,7 +301,7 @@ html[data-theme="dark"] .seg input:checked+span{color:#0F1214}
 #contact{background:linear-gradient(180deg,var(--band),var(--tint))}
 .cbody{max-width:660px;margin:0 auto;text-align:center}
 .cbody p{font-size:clamp(19px,1.95vw,23px);color:var(--ink2);text-wrap:pretty}
-.ways{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.ways{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
 
 /* ---------- dark footer ---------- */
 footer{background:var(--foot);color:rgba(255,255,255,.78);padding:58px 0 30px;font-size:16px;line-height:1.7}
@@ -317,6 +320,7 @@ footer nav a:hover{color:var(--pale)}
 
 @media(max-width:900px){
   .match-box{grid-template-columns:1fr}
+  .match-box:not(:has(input:checked,.opt[aria-pressed="true"])) .phone{display:none}
 }
 @media(max-width:820px){
   body{font-size:18px}
@@ -334,7 +338,6 @@ footer nav a:hover{color:var(--pale)}
 @media(max-width:420px){
   .hcopy .ctas{flex-direction:column;align-items:stretch;width:min(300px,100%)}
   .feat{max-width:100%}
-  .lec .tagl{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -382,7 +385,7 @@ footer nav a:hover{color:var(--pale)}
       <p class="display"><span class="l">בואו להבין יותר טוב</span><span class="l"><em>את המוח שלנו</em></span></p>
       <div class="ctas">
         <a class="btn btn-sig" href="#lectures">לרשימת ההרצאות</a>
-        <a class="btn btn-glass" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%0A%D7%A9%D7%9E%D7%99%20...%2C%20%D7%AA%D7%A4%D7%A7%D7%99%D7%93%3A%20...%2C%20%D7%9E...%0A%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94%3A%20...%20%28%D7%9E%D7%99%20%D7%94%D7%9D%29%2C%20%D7%9B...%20%D7%9E%D7%A9%D7%AA%D7%AA%D7%A4%D7%99%D7%9D%0A%D7%9E%D7%94%20%D7%9E%D7%A2%D7%A1%D7%99%D7%A7%20%D7%90%D7%95%D7%AA%D7%9D%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95%3A%20...%0A%D7%9E%D7%95%D7%A2%D7%93%20%D7%9E%D7%A9%D7%95%D7%A2%D7%A8%2C%20%D7%90%D7%9D%20%D7%99%D7%A9%3A%20..." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>ליצירת קשר בוואטסאפ</a>
+        <a class="btn btn-glass" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>ליצירת קשר בוואטסאפ</a>
       </div>
     </div>
     <span class="cue" aria-hidden="true"></span>
@@ -394,7 +397,10 @@ footer nav a:hover{color:var(--pale)}
   <div class="wrap">
     <p class="isub rv">אני יאיר כהאן, בוגר תואר ראשון במדעי המוח, סטודנט לתואר שני בנוירופסיכולוגיה באוניברסיטה העברית וסרן במילואים. בהרצאות אני מסביר איך המוח עובד, בשפה פשוטה, ונותן כלים מהמחקר העדכני.</p>
     <span class="rule rv" aria-hidden="true"></span>
-    <a class="feat rv" href="#lec-parents"><img src="assets/lec-parents.jpg" alt="" width="56" height="56" loading="lazy"><span><small>הורים · ועדי הורים</small><b>להורים: המוח המתבגר בעידן המסכים וה AI</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="feats">
+      <a class="feat rv" href="#lec-parents"><img src="assets/lec-parents.jpg" alt="" width="56" height="56" loading="lazy"><span><small>הורים · ועדי הורים</small><b>להורים: המוח המתבגר בעידן המסכים וה AI</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <a class="feat rv" href="#lec-perf"><img src="assets/lec-perf.jpg" alt="" width="56" height="56" loading="lazy"><span><small>ארגונים</small><b>פרפקציוניזם: כשטעות קטנה מרגישה כמו סכנה</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    </div>
     <div class="lenses rv">
 <figure class="lens">
         <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" data-src="assets/hero.mp4" aria-label="יאיר כהאן מרצה מול קהל"></video>
@@ -406,6 +412,10 @@ footer nav a:hover{color:var(--pale)}
         <video muted loop playsinline preload="none" poster="assets/hero-parents.jpg" data-src="assets/hero-parents.mp4" aria-label="קטע מתוך ההרצאה להורים, עם כתוביות"></video>
         <figcaption class="rec"><i aria-hidden="true"></i>ההרצאה להורים</figcaption>
         <button class="snd" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5z"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>הפעלת סאונד</span></button>
+      </figure>
+      <figure class="lens lens2 reel">
+        <video muted loop playsinline preload="none" poster="assets/reel-fitness.jpg" data-src="assets/reel-fitness.mp4" aria-label="סרטון קצר: למה כל כך קשה לחזור לכושר? עם כתוביות"></video>
+        <button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5z"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>הפעלת סאונד</span></button>
       </figure>
     </div>
   </div>
@@ -444,7 +454,7 @@ footer nav a:hover{color:var(--pale)}
             <ul><li><b>למה הם לא עוזבים את המסך?</b> מה שמעניין נערים בכל דור זה שייכות חברתית. היום המשחק של השייכות החברתית נמצא 24/7, והוא לא מתחיל ולא נגמר אף פעם.</li><li><b>המחיר של טעות:</b> כולנו עשינו שטויות בתור נערים. היום כל דבר מצולם, והמחיר של הטעות היום זה לא המחיר שהיה פעם.</li><li><b>הוא לא רואה תהליך:</b> הוא רואה בפלאפון שלו אנשים מרוסקים ואנשים שבטופ. מה שחסר מאוד לילדים היום זה מרחב שבו מותר לטעות.</li><li><b>מציאות שהולכת ומשתנה:</b> לא להכין אותם למשהו ספציפי, להכין אותם להיות גמישים, להיות אנשים שמפתחים את עצמם.</li></ul>
             <div class="brain"><h4 class="k">מה קורה במוח</h4><p>אצל בני נוער, החלק במוח שרוצה עוד כבר פועל בכל הכוח, והבלמים עדיין נבנים.</p></div>
             <p class="fmt">מתאים לערב הורים או למפגש של ועד ההורים.</p>
-            <a class="btn btn-sig btn-sm go" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%0A%D7%A9%D7%9E%D7%99%20...%2C%20%D7%AA%D7%A4%D7%A7%D7%99%D7%93%3A%20...%2C%20%D7%9E...%20%28%D7%91%D7%99%D7%AA%20%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%20%D7%95%D7%A2%D7%93%20%D7%94%D7%95%D7%A8%D7%99%D7%9D%29%0A%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%99%D7%9D%20%D7%91%D7%94%D7%A8%D7%A6%D7%90%D7%94%20%22%D7%9C%D7%94%D7%95%D7%A8%D7%99%D7%9D%3A%20%D7%94%D7%9E%D7%95%D7%97%20%D7%94%D7%9E%D7%AA%D7%91%D7%92%D7%A8%20%D7%91%D7%A2%D7%99%D7%93%D7%9F%20%D7%94%D7%9E%D7%A1%D7%9B%D7%99%D7%9D%20%D7%95%D7%94%20AI%22%0A%D7%A7%D7%91%D7%95%D7%A6%D7%94%3A%20%D7%9B...%20%D7%94%D7%95%D7%A8%D7%99%D7%9D%0A%D7%9E%D7%94%20%D7%94%D7%99%D7%99%D7%A0%D7%95%20%D7%A8%D7%95%D7%A6%D7%99%D7%9D%20%D7%A9%D7%99%D7%99%D7%A9%D7%90%D7%A8%20%D7%9C%D7%94%D7%9D%3A%20...%0A%D7%9E%D7%95%D7%A2%D7%93%20%D7%9E%D7%A9%D7%95%D7%A2%D7%A8%3A%20..." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לבדוק תאריך בוואטסאפ</a>
+            <a class="btn btn-sig btn-sm go" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לבדוק תאריך בוואטסאפ</a>
           </div>
           <div class="viz" aria-hidden="true">
             <div class="vbar go1"><span>רוצה עוד</span><i></i></div>
@@ -469,7 +479,7 @@ footer nav a:hover{color:var(--pale)}
             <h4 class="k">יוצאים עם</h4>
             <ul><li>איך ניתן להפוך את הטכנולוגיה ליתרון</li><li>איך ההישאבות למסכים עלולה לפגוע בנו</li></ul>
             <p class="fmt">אפשר להוסיף מפגש נפרד להורים.</p>
-            <a class="btn btn-sig btn-sm go" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%0A%D7%A9%D7%9E%D7%99%20...%2C%20%D7%AA%D7%A4%D7%A7%D7%99%D7%93%3A%20...%2C%20%D7%9E...%20%28%D7%91%D7%99%D7%AA%20%D7%A1%D7%A4%D7%A8%2C%20%D7%9E%D7%9B%D7%99%D7%A0%D7%94%20%D7%90%D7%95%20%D7%99%D7%97%D7%99%D7%93%D7%94%29%0A%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%99%D7%9D%20%D7%91%D7%94%D7%A8%D7%A6%D7%90%D7%94%20%22%D7%9E%D7%A1%D7%9B%D7%99%D7%9D%20%D7%95%D7%94%D7%9E%D7%95%D7%97%20%D7%94%D7%9E%D7%AA%D7%91%D7%92%D7%A8%3A%20%D7%91%D7%99%D7%9F%20%D7%94%D7%AA%D7%A4%D7%AA%D7%97%D7%95%D7%AA%20%D7%9C%D7%A0%D7%99%D7%95%D7%95%D7%9F%22%0A%D7%A7%D7%91%D7%95%D7%A6%D7%94%3A%20%D7%9B...%20%D7%9E%D7%A9%D7%AA%D7%AA%D7%A4%D7%99%D7%9D%20%D7%91%D7%92%D7%99%D7%9C%20...%0A%D7%9E%D7%94%20%D7%94%D7%99%D7%99%D7%A0%D7%95%20%D7%A8%D7%95%D7%A6%D7%99%D7%9D%20%D7%A9%D7%99%D7%99%D7%A9%D7%90%D7%A8%20%D7%9C%D7%94%D7%9D%3A%20...%0A%D7%9E%D7%95%D7%A2%D7%93%20%D7%9E%D7%A9%D7%95%D7%A2%D7%A8%3A%20..." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לבדוק תאריך בוואטסאפ</a>
+            <a class="btn btn-sig btn-sm go" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לבדוק תאריך בוואטסאפ</a>
           </div>
           <div class="viz" aria-hidden="true">
             <div class="vbar go1"><span>רוצה עוד</span><i></i></div>
@@ -493,7 +503,7 @@ footer nav a:hover{color:var(--pale)}
             <h4 class="k">יוצאים עם</h4>
             <ul><li>איך מבדילים בין סטנדרט גבוה לפחד מטעות</li><li>רעיונות לצוות שרוצה ללמוד מטעויות בלי להסתיר אותן</li></ul>
             <p class="fmt">אפשר גם כהרצאת צהריים של 45 דקות. אף אחד לא מתבקש לשתף.</p>
-            <a class="btn btn-sig btn-sm go" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%0A%D7%A9%D7%9E%D7%99%20...%2C%20%D7%AA%D7%A4%D7%A7%D7%99%D7%93%3A%20...%2C%20%D7%91%D7%97%D7%91%D7%A8%D7%AA%20...%0A%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%99%D7%9D%20%D7%91%D7%94%D7%A8%D7%A6%D7%90%D7%94%20%22%D7%A4%D7%A8%D7%A4%D7%A7%D7%A6%D7%99%D7%95%D7%A0%D7%99%D7%96%D7%9D%3A%20%D7%9B%D7%A9%D7%98%D7%A2%D7%95%D7%AA%20%D7%A7%D7%98%D7%A0%D7%94%20%D7%9E%D7%A8%D7%92%D7%99%D7%A9%D7%94%20%D7%9B%D7%9E%D7%95%20%D7%A1%D7%9B%D7%A0%D7%94%22%20%D7%9C%D7%A6%D7%95%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9B...%20%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D%0A%D7%9E%D7%94%20%D7%94%D7%99%D7%99%D7%A0%D7%95%20%D7%A8%D7%95%D7%A6%D7%99%D7%9D%20%D7%A9%D7%94%D7%A6%D7%95%D7%95%D7%AA%20%D7%99%D7%99%D7%A7%D7%97%20%D7%9E%D7%96%D7%94%3A%20...%0A%D7%9E%D7%95%D7%A2%D7%93%20%D7%9E%D7%A9%D7%95%D7%A2%D7%A8%3A%20..." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לבדוק תאריך בוואטסאפ</a>
+            <a class="btn btn-sig btn-sm go" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לבדוק תאריך בוואטסאפ</a>
           </div>
           <div class="viz" aria-hidden="true">
             <svg class="trace" viewBox="0 0 260 90"><path pathLength="1" d="M0 58 H40 l6 -8 l6 16 l6 -8 H110 l6 -24 l7 42 l6 -18 H190 l6 -8 l6 16 l6 -8 H260"/><circle class="al a1" cx="52" cy="26" r="5"/><circle class="al a2" cx="122" cy="16" r="5"/><circle class="al a3" cx="202" cy="26" r="5"/></svg>
@@ -517,7 +527,7 @@ footer nav a:hover{color:var(--pale)}
             <h4 class="k">יוצאים עם</h4>
             <ul><li>איך המוח בונה ציפיות ומתעדכן</li><li>הבנה של מה אכזבה עושה למוטיבציה</li></ul>
             <p class="fmt">הרצאה אחת או סדרה לאותה קבוצה. אף אחד לא מתבקש לשתף.</p>
-            <a class="btn btn-sig btn-sm go" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%0A%D7%A9%D7%9E%D7%99%20...%2C%20%D7%AA%D7%A4%D7%A7%D7%99%D7%93%3A%20...%2C%20%D7%9E...%20%28%D7%99%D7%97%D7%99%D7%93%D7%94%2C%20%D7%9E%D7%9B%D7%99%D7%A0%D7%94%20%D7%90%D7%95%20%D7%90%D7%A8%D7%92%D7%95%D7%9F%29%0A%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%A0%D7%99%D7%9D%20%D7%91%D7%94%D7%A8%D7%A6%D7%90%D7%94%20%22%D7%A6%D7%99%D7%A4%D7%99%D7%95%D7%AA%20%D7%95%D7%90%D7%9B%D7%96%D7%91%D7%95%D7%AA%3A%20%D7%90%D7%99%D7%9A%20%D7%94%D7%9E%D7%95%D7%97%20%D7%9E%D7%AA%D7%A2%D7%93%D7%9B%D7%9F%22%20%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%94%20%D7%A9%D7%9C%20%D7%9B...%20%D7%9E%D7%A9%D7%AA%D7%AA%D7%A4%D7%99%D7%9D%0A%D7%9E%D7%94%20%D7%94%D7%99%D7%99%D7%A0%D7%95%20%D7%A8%D7%95%D7%A6%D7%99%D7%9D%20%D7%A9%D7%99%D7%99%D7%A9%D7%90%D7%A8%20%D7%9C%D7%94%D7%9D%3A%20...%0A%D7%9E%D7%95%D7%A2%D7%93%20%D7%9E%D7%A9%D7%95%D7%A2%D7%A8%3A%20..." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לבדוק תאריך בוואטסאפ</a>
+            <a class="btn btn-sig btn-sm go" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לבדוק תאריך בוואטסאפ</a>
           </div>
           <div class="viz" aria-hidden="true">
             <div class="pe"><span class="exp"><b>ציפייה</b></span><span class="real"><b>מציאות</b></span></div>
@@ -565,7 +575,7 @@ footer nav a:hover{color:var(--pale)}
         <div class="ph-h"><i aria-hidden="true"></i>ההודעה שלכם ליאיר נכתבת כאן</div>
         <div class="bubble" id="mBubble" aria-live="off"></div>
         <div class="ph-a">
-          <a class="btn btn-wa btn-sm" id="mSend" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%0A%D7%A9%D7%9E%D7%99%20...%2C%20%D7%AA%D7%A4%D7%A7%D7%99%D7%93%3A%20...%2C%20%D7%9E...%0A%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94%3A%20...%20%28%D7%9E%D7%99%20%D7%94%D7%9D%29%2C%20%D7%9B...%20%D7%9E%D7%A9%D7%AA%D7%AA%D7%A4%D7%99%D7%9D%0A%D7%9E%D7%94%20%D7%9E%D7%A2%D7%A1%D7%99%D7%A7%20%D7%90%D7%95%D7%AA%D7%9D%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95%3A%20...%0A%D7%9E%D7%95%D7%A2%D7%93%20%D7%9E%D7%A9%D7%95%D7%A2%D7%A8%2C%20%D7%90%D7%9D%20%D7%99%D7%A9%3A%20..." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לשלוח בוואטסאפ</a>
+          <a class="btn btn-wa btn-sm" id="mSend" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לשלוח בוואטסאפ</a>
           <button class="btn btn-ghost btn-sm" id="mCopy" type="button">להעתיק</button>
         </div>
       </div>
@@ -586,14 +596,9 @@ footer nav a:hover{color:var(--pale)}
     </ul>
     <span class="rule rv" aria-hidden="true"></span>
     <div class="atext">
-      <p class="rv">אני בוגר תואר ראשון במדעי המוח. ביומיום אני חוקר במעבדה איך המוח מעדכן ציפיות, ובמילואים אני קצין קרבי.</p>
       <p class="rv">בהרצאות אני הכי אוהב את השאלות. כשמישהו מרים יד ושואל "רגע, אז למה זה קורה לי?", אני יודע שההרצאה עבדה.</p>
       <p class="ethic rv">אין לי רישיון לטפל או לאבחן, ולכן אני מעביר הרצאות העשרה בלבד.</p>
     </div>
-    <figure class="lens lens2 reel rv">
-      <video muted loop playsinline preload="none" poster="assets/reel-fitness.jpg" data-src="assets/reel-fitness.mp4" aria-label="סרטון קצר: למה כל כך קשה לחזור לכושר? עם כתוביות"></video>
-      <button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5z"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>הפעלת סאונד</span></button>
-    </figure>
   </div>
 </section>
 
@@ -624,7 +629,7 @@ footer nav a:hover{color:var(--pale)}
       </div>
       <p class="rv">כתבו לי בוואטסאפ או התקשרו, גם אם יש לכם רק שאלה. אחזור אליכם תוך יום עבודה. אחרי שיחה קצרה תקבלו הצעה בכתב, עד 24 שעות מהשיחה, והיא לא מחייבת אתכם.</p>
       <div class="ways rv">
-          <a class="btn btn-wa" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%0A%D7%A9%D7%9E%D7%99%20...%2C%20%D7%AA%D7%A4%D7%A7%D7%99%D7%93%3A%20...%2C%20%D7%9E...%0A%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94%3A%20...%20%28%D7%9E%D7%99%20%D7%94%D7%9D%29%2C%20%D7%9B...%20%D7%9E%D7%A9%D7%AA%D7%AA%D7%A4%D7%99%D7%9D%0A%D7%9E%D7%94%20%D7%9E%D7%A2%D7%A1%D7%99%D7%A7%20%D7%90%D7%95%D7%AA%D7%9D%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95%3A%20...%0A%D7%9E%D7%95%D7%A2%D7%93%20%D7%9E%D7%A9%D7%95%D7%A2%D7%A8%2C%20%D7%90%D7%9D%20%D7%99%D7%A9%3A%20..." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לכתוב בוואטסאפ</a>
+          <a class="btn btn-wa" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>לכתוב בוואטסאפ</a>
           <a class="btn btn-ghost" href="tel:+972548360550" aria-label="להתקשר ל 054 836 0550"><bdi>054&nbsp;836&nbsp;0550</bdi></a>
         </div>
     </div>
@@ -648,7 +653,7 @@ footer nav a:hover{color:var(--pale)}
 <div class="dock" id="dock">
   <a href="#lectures">הרצאות</a>
   <a href="#match">התאמה</a>
-  <a class="d-wa" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%0A%D7%A9%D7%9E%D7%99%20...%2C%20%D7%AA%D7%A4%D7%A7%D7%99%D7%93%3A%20...%2C%20%D7%9E...%0A%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94%3A%20...%20%28%D7%9E%D7%99%20%D7%94%D7%9D%29%2C%20%D7%9B...%20%D7%9E%D7%A9%D7%AA%D7%AA%D7%A4%D7%99%D7%9D%0A%D7%9E%D7%94%20%D7%9E%D7%A2%D7%A1%D7%99%D7%A7%20%D7%90%D7%95%D7%AA%D7%9D%20%D7%A2%D7%9B%D7%A9%D7%99%D7%95%3A%20...%0A%D7%9E%D7%95%D7%A2%D7%93%20%D7%9E%D7%A9%D7%95%D7%A2%D7%A8%2C%20%D7%90%D7%9D%20%D7%99%D7%A9%3A%20..." target="_blank" rel="noopener">וואטסאפ</a>
+  <a class="d-wa" href="https://wa.me/972548360550?text=%D7%94%D7%99%D7%99%20%D7%99%D7%90%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8" target="_blank" rel="noopener">וואטסאפ</a>
 </div>
 
 <script>
@@ -911,7 +916,7 @@ footer nav a:hover{color:var(--pale)}
   }
   function compose(animate) {
     var b = $('#mBubble'), res = $('#mRes'), openB = $('#mOpen');
-    var lines = [FIRST, 'שמי ..., תפקיד: ...'];
+    var lines = [FIRST + ', אשמח לדבר', 'שמי ..., תפקיד: ...'];
     if (aud) lines.push('מסגרת: ' + AUD[aud]);
     if (pick && pick !== 'other') { lines.push('מה שמעסיק אותנו: ' + pick.dataset.need); lines.push('מתעניינים בהרצאה "' + pick.dataset.title + '"'); }
     else lines.push('מה שמעסיק אותנו: ...');

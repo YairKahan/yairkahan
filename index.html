@@ -29,10 +29,10 @@
 <link rel="preload" as="image" href="assets/hero-idle.jpg" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero-idle-m.jpg" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <!-- the frames that carry the whole brain dive (the rest fill in later) -->
-<link rel="preload" as="image" href="assets/dive/00.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="preload" as="image" href="assets/dive-lo/0.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="preload" as="image" href="assets/dive-m/00.webp" media="(max-aspect-ratio: 1/1)">
-<link rel="preload" as="image" href="assets/dive-m-lo/0.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/dive/00.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/dive-lo/0.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/dive-m/00.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/dive-m-lo/0.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"https://yairkahan.co.il/#me","name":"יאיר כהאן","alternateName":"Yair Kahan","url":"https://yairkahan.co.il/","image":"https://yairkahan.co.il/og.jpg","jobTitle":"מרצה","alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן גוריון בנגב"},"affiliation":{"@type":"CollegeOrUniversity","name":"האוניברסיטה העברית בירושלים"},"knowsAbout":["מדעי המוח","פסיכולוגיה"],"sameAs":["https://www.instagram.com/yair.kahan/"],"telephone":"+972548360550"},
@@ -390,7 +390,7 @@ footer nav a:hover{color:var(--pale)}
 <div class="iz">
 <section class="intro" id="intro">
   <div class="wrap">
-    <figure class="me rv"><img src="assets/yair.jpg" alt="יאיר כהאן" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure class="me rv"><img data-src="assets/yair.jpg" alt="יאיר כהאן" width="720" height="720" decoding="async"><noscript><img src="assets/yair.jpg" alt="יאיר כהאן" width="720" height="720"></noscript></figure>
     <h2 class="t rv">נעים להכיר, אני יאיר</h2>
     <p class="abio rv">בוגר תואר ראשון במדעי המוח ופסיכולוגיה באוניברסיטת בן גוריון, בלימודי תואר שני בנוירופסיכולוגיה קלינית שיקומית באוניברסיטה העברית, חוקר עדכון ציפיות ודיכאון במעבדת <bdi lang="en">EEG</bdi>, ומעביר הרצאות על המוח והנפש שלנו בשפה פשוטה ומבוססת מחקר עדכני.</p>
     <span class="rule rv" aria-hidden="true"></span>
@@ -695,7 +695,7 @@ footer nav a:hover{color:var(--pale)}
 
   /* ---------- clip posters: they wait until the brain dive has what it needs (or the page has loaded) ---------- */
   function setPoster(v) { if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); } }
-  function posters() { if (posters.done) return; posters.done = 1; $$('.lenses video').forEach(setPoster); }
+  function posters() { if (posters.done) return; posters.done = 1; $$('.lenses video').forEach(setPoster); $$('.me img[data-src]').forEach(function (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); }); }
   addEventListener('load', posters); setTimeout(posters, 4000);
   var pio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { setPoster(e.target); pio.unobserve(e.target); } }); }, { rootMargin: '900px 0px' });
   $$('.lmedia video[data-poster], .lclip video[data-poster]').forEach(function (v) { pio.observe(v); });   /* lecture pictures: when you get near them */
@@ -703,7 +703,7 @@ footer nav a:hover{color:var(--pale)}
   /* the clip in the opening waits until the opening is actually showing: on a weak line the dive gets the whole line first */
   var gate = { open: false, fns: [] };
   function whenShown(fn) { if (gate.open) fn(); else gate.fns.push(fn); }
-  function showOpen() { if (gate.open) return; gate.open = true; gate.fns.splice(0).forEach(function (f) { f(); }); }
+  function showOpen() { if (gate.open) return; gate.open = true; posters(); gate.fns.splice(0).forEach(function (f) { f(); }); }
 
   /* ---------- hero: a living film (Higgsfield, Kling 4.0). Scrolling dives into the glass brain, flies on
      through the dark centre of the neurons into a light, and the site itself emerges from that light ---------- */
@@ -728,7 +728,7 @@ footer nav a:hover{color:var(--pale)}
     idle.addEventListener('playing', function () { idle.classList.add('on'); }, { once: true });
     function play() { if (!idleOn) return; var q = idle.play(); if (q && q.catch) q.catch(function () {}); }
     function startIdle() { if (idleOn) return; idleOn = true; idle.src = (tall && idle.dataset.srcM) || idle.dataset.src; if (vis && !under) play(); }
-    setTimeout(startIdle, 4000);                          /* on a slow line the dive frames come first; the still is already there */
+    setTimeout(startIdle, 6000);                          /* on a slow line the dive frames come first; the still is already there */
     new IntersectionObserver(function (es) { es.forEach(function (e) { vis = e.isIntersecting; if (vis && !under) play(); else idle.pause(); }); }).observe(stage);
 
     /* the dive: 61 frames drawn on a canvas, cross-faded so the scroll feels continuous.
@@ -802,7 +802,7 @@ footer nav a:hover{color:var(--pale)}
       /* past the last frame the camera keeps flying into the dark centre of the neurons */
       var z = r * r, zoom = z ? 'scale(' + (1 + z * 1.7) + ')' : '';
       /* switch from the push to the frames only where it cannot show: at the top, or once the light covers everything */
-      if (mode === 'film' && base && (d < .01 || r > .8)) mode = 'frames';
+      if (mode === 'film' && base && (d < .04 || r > .8)) mode = 'frames';
       if (mode === 'frames') {
         var f = Math.min(1, d / .94) * (N - 1), a = Math.floor(f), b = Math.ceil(f);
         while (a > 0 && !has(a)) a--;                      /* nearest frames that have arrived on either side */

@@ -134,12 +134,11 @@ html[data-theme="dark"] .top .btn-sig{color:#0F1214}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
 
 /* ---------- intro: centred, like the opening paragraph under a portrait ---------- */
-.intro{position:relative;z-index:1;background:var(--bg);padding:clamp(56px,6.5vw,88px) 0 clamp(44px,5.5vw,72px);text-align:center}
+.intro{position:relative;z-index:1;background:var(--bg);padding:calc(var(--barh) + clamp(18px,2.4vw,30px)) 0 clamp(44px,5.5vw,72px);text-align:center}
 /* pinned: the intro sits inside the light at the end of the dive (sticky, so it never slides), and emerges from it */
 .pin+.iz{margin-top:-145svh}
 .pin+.iz::after{content:"";display:block;height:45svh}
 .pin+.iz>.intro{position:sticky;top:0;z-index:3;min-height:100svh;display:flex;flex-direction:column;justify-content:center;visibility:hidden;opacity:0;transform-origin:50% 35vh}
-.isub{font-size:clamp(21px,2.15vw,29px);line-height:1.6;font-weight:500;max-width:29em;margin:0 auto;color:var(--ink);text-wrap:pretty}
 .rule{display:block;width:150px;height:1.5px;background:var(--sig);margin:32px auto}
 .lenses{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:34px auto 0;width:min(820px,100%)}
 .lens{position:relative;flex:1 1 0;aspect-ratio:4/5;border-radius:10px;overflow:hidden;margin:0;background:var(--navy);box-shadow:0 26px 54px -30px rgba(15,26,40,.6)}
@@ -161,13 +160,13 @@ html[data-theme="dark"] .top .btn-sig{color:#0F1214}
 .snd[aria-pressed="false"] .on,.snd[aria-pressed="true"] .off{display:none}
 
 /* ---------- three columns with geometric marks ---------- */
-.stats{background:var(--band);padding:clamp(34px,4vw,56px) 0;text-align:center}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:960px;margin:0 auto}
-.num{display:flex;flex-direction:column;align-items:center}
-.num .ico{width:clamp(42px,4.2vw,56px);height:auto;margin-bottom:10px}
-.num b{font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(36px,4.2vw,58px);line-height:1;color:var(--ink);display:block}
-.num>span{font-size:clamp(17px,1.7vw,20px);color:var(--ink2);font-weight:600;margin-top:6px}
-.venues{margin-top:18px;color:var(--sig-t);font-weight:700;font-size:clamp(18px,1.8vw,22px)}
+.stats{background:var(--band);padding:clamp(18px,2.2vw,26px) 0;text-align:center}
+.nums{display:flex;justify-content:center;flex-wrap:wrap;gap:8px clamp(26px,5vw,60px);margin:0 auto}
+.num{display:flex;align-items:center;gap:8px}
+.num .ico{width:22px;height:auto;flex:none}
+.num b{font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(24px,2.2vw,30px);line-height:1;color:var(--ink);display:block}
+.num>span{font-size:clamp(15px,1.25vw,17px);color:var(--ink2);font-weight:600}
+.venues{margin-top:8px;color:var(--sig-t);font-weight:600;font-size:clamp(14px,1.2vw,16px)}
 
 /* ---------- section heads: round mark, tall heading, one blue line ---------- */
 section{position:relative;scroll-margin-top:var(--barh)}
@@ -275,14 +274,16 @@ html[data-theme="dark"] .seg input:checked+span{color:#0F1214}
 .sharew{text-align:center;margin-top:18px}
 .share{font-size:17px;font-weight:600;color:var(--sig-t);text-underline-offset:5px}
 
-/* ---------- about: portrait in a circle, name, credentials in blue ---------- */
-#about{text-align:center}
+/* ---------- about (now the opening of the site): portrait in a circle, name, one sentence ---------- */
+.iz{position:relative}
+.ianchor{position:absolute;top:0;scroll-margin-top:var(--barh)}
+.pin+.iz>.ianchor{top:45svh;scroll-margin-top:0}            /* the end of the light: the intro fully there */
 .me{width:clamp(150px,14vw,180px);aspect-ratio:1/1;margin:0 auto 20px;border-radius:50%;overflow:hidden;background:#DCE4EC;box-shadow:0 0 0 10px var(--band)}
 .me img{display:block;width:100%;height:100%;object-fit:cover}
 /* the introduction continues the heading as one sentence */
 .abio{font-size:clamp(19px,1.95vw,24px);line-height:1.7;color:var(--ink);max-width:31em;margin:14px auto 0;text-wrap:pretty}
-.atext p{font-size:clamp(19px,1.95vw,24px);line-height:1.75;color:var(--ink);max-width:31em;margin:0 auto 14px;text-wrap:pretty}
-.atext .ethic{font-size:16px;color:var(--muted);margin-top:14px}
+.ethic{font-size:15px;color:var(--muted);max-width:34em;margin:0 auto;text-wrap:balance}
+.intro .rule{margin:24px auto 18px}
 /* phones: the three clips become a row you can swipe (two in view, the third peeks in) */
 @media(max-width:600px){.lenses{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:auto;margin-inline:-20px;padding:0 20px 8px}.lenses::-webkit-scrollbar{display:none}.lenses .lens{flex:0 0 43%;scroll-snap-align:start}}
 
@@ -332,7 +333,8 @@ footer nav a:hover{color:var(--pale)}
   footer nav{border:0;padding:0;flex-direction:row;flex-wrap:wrap;gap:8px 18px}
   footer{padding-bottom:100px}
   .dock{display:flex}
-  .nums{gap:10px}
+  .nums{gap:6px 18px}
+  .num .ico{display:none}
   .lenses{gap:12px}
 }
 @media(max-width:420px){
@@ -394,8 +396,11 @@ footer nav a:hover{color:var(--pale)}
 <div class="iz">
 <section class="intro" id="intro">
   <div class="wrap">
-    <p class="isub rv">אני יאיר כהאן, בוגר תואר ראשון במדעי המוח, בלימודי לתואר שני בנוירופסיכולוגיה באוניברסיטה העברית וסרן במילואים. בהרצאות אני מדבר על המוח והנפש שלנו, בשפה פשוטה, ונותן כלים מהמחקר העדכני.</p>
+    <figure class="me rv"><img src="assets/yair.jpg" alt="יאיר כהאן" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <h2 class="t rv">נעים להכיר, אני יאיר</h2>
+    <p class="abio rv">בוגר תואר ראשון במדעי המוח ופסיכולוגיה באוניברסיטת בן גוריון, בלימודי תואר שני בנוירופסיכולוגיה קלינית שיקומית באוניברסיטה העברית, חוקר עדכון ציפיות ודיכאון במעבדת <bdi lang="en">EEG</bdi>, ומעביר הרצאות על המוח והנפש שלנו בשפה פשוטה ומבוססת מחקר עדכני.</p>
     <span class="rule rv" aria-hidden="true"></span>
+    <p class="ethic rv">אין לי רישיון לטפל או לאבחן, ולכן אני מעביר הרצאות העשרה בלבד.</p>
     <div class="lenses rv">
 <figure class="lens">
         <video id="heroVid" muted loop playsinline preload="none" data-poster="assets/hero-poster.jpg" data-src="assets/hero.mp4" aria-label="יאיר כהאן מרצה מול קהל"></video>
@@ -416,6 +421,7 @@ footer nav a:hover{color:var(--pale)}
     </div>
   </div>
 </section>
+<span class="ianchor" id="about" aria-hidden="true"></span>
 </div>
 
 <div class="stats">
@@ -574,19 +580,6 @@ footer nav a:hover{color:var(--pale)}
     <p class="sharew rv"><a class="share" href="https://wa.me/?text=%D7%9E%D7%A6%D7%90%D7%AA%D7%99%20%D7%9E%D7%A8%D7%A6%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%95%D7%97%2C%20%D7%99%D7%90%D7%99%D7%A8%20%D7%9B%D7%94%D7%90%D7%9F.%20%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%20%D7%9C%D7%AA%D7%95%D7%90%D7%A8%20%D7%A9%D7%A0%D7%99%20%D7%91%D7%A0%D7%95%D7%99%D7%A8%D7%95%D7%A4%D7%A1%D7%99%D7%9B%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94%20%D7%95%D7%A1%D7%A8%D7%9F%20%D7%91%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D.%20%D7%94%D7%95%D7%90%20%D7%9E%D7%A1%D7%91%D7%99%D7%A8%20%D7%90%D7%99%D7%9A%20%D7%94%D7%9E%D7%95%D7%97%20%D7%A9%D7%9C%D7%A0%D7%95%20%D7%A2%D7%95%D7%91%D7%93%2C%20%D7%91%D7%A9%D7%A4%D7%94%20%D7%A4%D7%A9%D7%95%D7%98%D7%94%20%D7%95%D7%9E%D7%91%D7%95%D7%A1%D7%A1%D7%AA%20%D7%9E%D7%97%D7%A7%D7%A8.%20%D7%94%D7%A8%D7%A6%D7%90%D7%95%D7%AA%20%D7%94%D7%A2%D7%A9%D7%A8%D7%94%20%D7%A9%D7%9C%2045%20%D7%A2%D7%93%2090%20%D7%93%D7%A7%D7%95%D7%AA.%20%D7%90%D7%97%D7%A8%D7%99%20%D7%A9%D7%99%D7%97%D7%94%20%D7%A7%D7%A6%D7%A8%D7%94%20%D7%94%D7%95%D7%90%20%D7%A9%D7%95%D7%9C%D7%97%20%D7%94%D7%A6%D7%A2%D7%94%20%D7%91%D7%9B%D7%AA%D7%91%20%D7%AA%D7%95%D7%9A%2024%20%D7%A9%D7%A2%D7%95%D7%AA.%20%D7%A0%D7%A8%D7%90%D7%94%20%D7%9C%D7%99%20%D7%A9%D7%96%D7%94%20%D7%99%D7%9B%D7%95%D7%9C%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%9C%D7%A0%D7%95%3A%20https%3A//yairkahan.co.il/%3Futm_source%3Dshare%26utm_medium%3Dwhatsapp%23lectures" target="_blank" rel="noopener">להעביר את האתר למי שמחליט אצלכם</a></p>
   </div>
 </section>
-
-<section id="about" class="sec">
-  <div class="wrap">
-<figure class="me rv"><img src="assets/yair.jpg" alt="יאיר כהאן" width="720" height="720" loading="lazy" decoding="async"></figure>
-    <h2 class="t rv">נעים להכיר, אני יאיר</h2>
-    <p class="abio rv">בוגר תואר ראשון במדעי המוח ופסיכולוגיה באוניברסיטת בן גוריון, בלימודי תואר שני בנוירופסיכולוגיה קלינית שיקומית באוניברסיטה העברית, חוקר עדכון ציפיות ודיכאון במעבדת <bdi lang="en">EEG</bdi>, ומעביר הרצאות על המוח והנפש שלנו בשפה פשוטה ומבוססת מחקר עדכני.</p>
-    <span class="rule rv" aria-hidden="true"></span>
-    <div class="atext">
-      <p class="ethic rv">אין לי רישיון לטפל או לאבחן, ולכן אני מעביר הרצאות העשרה בלבד.</p>
-    </div>
-  </div>
-</section>
-
 <!-- QUOTES: real quotes only, from src/quotes.json -->
 <section class="tqs" id="quotes" hidden><div class="wrap"><h2 class="t" style="margin-bottom:24px">מה אמרו אחרי ההרצאה</h2></div></section>
 
@@ -827,7 +820,7 @@ footer nav a:hover{color:var(--pale)}
     }
     function step() { y += (yt - y) * .16; if (Math.abs(yt - y) < .5) y = yt; draw(); if (y !== yt) requestAnimationFrame(step); else run = false; }
     function size() { var Q = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(stage.clientWidth * Q); cv.height = Math.round(stage.clientHeight * Q); }
-    addEventListener('scroll', function () { target(); if (!run) { run = true; requestAnimationFrame(step); } }, { passive: true });
+    addEventListener('scroll', function () { target(); if (Math.abs(yt - y) > innerHeight) y = yt; if (!run) { run = true; requestAnimationFrame(step); } }, { passive: true });
     addEventListener('resize', function () { measure(); size(); target(); y = yt; draw(); onBar(); });
     addEventListener('load', function () { measure(); target(); y = yt; draw(); onBar(); });
     measure(); size(); target(); y = yt; draw(); onBar();

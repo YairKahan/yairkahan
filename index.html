@@ -28,6 +28,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Open+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-idle.jpg" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero-idle-m.jpg" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<!-- the frames that carry the whole brain dive (the rest fill in later) -->
+<link rel="preload" as="image" href="assets/dive/00.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/dive/60.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/dive/32.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/dive/16.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/dive/48.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/dive-m/00.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/dive-m/60.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/dive-m/32.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/dive-m/16.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="assets/dive-m/48.webp" media="(max-aspect-ratio: 1/1)">
 <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"https://yairkahan.co.il/#me","name":"יאיר כהאן","alternateName":"Yair Kahan","url":"https://yairkahan.co.il/","image":"https://yairkahan.co.il/og.jpg","jobTitle":"מרצה","alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן גוריון בנגב"},"affiliation":{"@type":"CollegeOrUniversity","name":"האוניברסיטה העברית בירושלים"},"knowsAbout":["מדעי המוח","פסיכולוגיה"],"sameAs":["https://www.instagram.com/yair.kahan/"],"telephone":"+972548360550"},
@@ -181,8 +192,7 @@ h2.t{font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(34
 .lmedia video,.lmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 html[data-theme="dark"] .lmedia video{opacity:.86}
 .lec .head{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0}
-.lec .head>span:nth-child(2){display:flex;flex-direction:column;align-items:center}
-.lec .ix{font-family:var(--disp);font-stretch:75%;font-size:19px;color:var(--sig-t);letter-spacing:2px;margin-bottom:4px}
+.lec .head>span:first-child{display:flex;flex-direction:column;align-items:center}
 .lec .ttl{order:1;display:block;font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(26px,2.5vw,36px);line-height:1.14;color:var(--ink);text-wrap:balance}
 .lec .tagl{order:2;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700;font-size:clamp(16px,1.4vw,19px);color:var(--sig);margin-top:8px}
 .lec .hook{order:3;display:block;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--ink2);margin-top:8px;max-width:32em;text-wrap:pretty}
@@ -388,18 +398,18 @@ footer nav a:hover{color:var(--pale)}
     <span class="rule rv" aria-hidden="true"></span>
     <div class="lenses rv">
 <figure class="lens">
-        <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" data-src="assets/hero.mp4" aria-label="יאיר כהאן מרצה מול קהל"></video>
+        <video id="heroVid" muted loop playsinline preload="none" data-poster="assets/hero-poster.jpg" data-src="assets/hero.mp4" aria-label="יאיר כהאן מרצה מול קהל"></video>
         <span class="scan" aria-hidden="true"></span>
         <figcaption class="rec"><i aria-hidden="true"></i>הרצאה לנוער</figcaption>
         <button class="vp" id="vp" type="button" aria-pressed="false" aria-label="עצירת הסרטון"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="ps" d="M3 2 V8 M7 2 V8"/><path class="pl" d="M3 1.8 L8.4 5 L3 8.2 Z"/></svg></button>
       </figure>
       <figure class="lens lens2">
-        <video muted loop playsinline preload="none" poster="assets/hero-parents.jpg" data-src="assets/hero-parents.mp4" aria-label="קטע מתוך ההרצאה להורים, עם כתוביות"></video>
+        <video muted loop playsinline preload="none" data-poster="assets/hero-parents.jpg" data-src="assets/hero-parents.mp4" aria-label="קטע מתוך ההרצאה להורים, עם כתוביות"></video>
         <figcaption class="rec"><i aria-hidden="true"></i>ההרצאה להורים</figcaption>
         <button class="snd" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5z"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>הפעלת סאונד</span></button>
       </figure>
       <figure class="lens lens2 reel">
-        <video muted loop playsinline preload="none" poster="assets/reel-fitness.jpg" data-src="assets/reel-fitness.mp4" aria-label="סרטון קצר: למה כל כך קשה לחזור לכושר? עם כתוביות"></video>
+        <video muted loop playsinline preload="none" data-poster="assets/reel-fitness.jpg" data-src="assets/reel-fitness.mp4" aria-label="סרטון קצר: למה כל כך קשה לחזור לכושר? עם כתוביות"></video>
         <figcaption class="rec"><i aria-hidden="true"></i>פרפקציוניזם וכושר</figcaption>
         <button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5z"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>הפעלת סאונד</span></button>
       </figure>
@@ -424,13 +434,11 @@ footer nav a:hover{color:var(--pale)}
     <div class="shead">
       <span class="sico rv" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M10 8.2v4.6l4-2.3z"/></svg></span>
       <h2 class="t rv">הרצאות קיימות</h2>
-      <p class="lead rv">כל הרצאה נמשכת 45&nbsp;עד&nbsp;90 דקות.</p>
     </div>
     <div class="lecs">
 <article class="lec rv" id="lec-parents" data-i="1" data-aud="parents school" data-title="להורים: המוח המתבגר בעידן המסכים וה AI" data-need="הילדים לא עוזבים את המסך, ורוצים להבין מה קורה להם במוח">
-        <div class="lmedia" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/lec-parents.jpg" data-src="assets/lec-parents.mp4"></video></div>
+        <div class="lmedia" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="assets/lec-parents.jpg" data-src="assets/lec-parents.mp4"></video></div>
         <h3><button class="head" type="button" aria-expanded="false" aria-controls="lec-parents-b">
-          <span class="ix" aria-hidden="true">01</span>
           <span><span class="tagl">הורים · ועדי הורים <span class="fit">מתאים לכם</span></span><span class="ttl">להורים: המוח המתבגר בעידן המסכים וה AI</span><span class="hook">מה שהמחקר יודע ורוב ההורים עדיין לא</span></span>
           <span class="pm" aria-hidden="true">+</span>
         </button></h3>
@@ -450,9 +458,8 @@ footer nav a:hover{color:var(--pale)}
       </article>
 
 <article class="lec rv" id="lec-screens" data-i="2" data-aud="school mechina unit" data-title="מסכים והמוח המתבגר: בין התפתחות לניוון" data-need="עייפות וקושי להתרכז, ורוצים להבין מה המסכים קשורים לזה">
-        <div class="lmedia" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/lec-screens.jpg" data-src="assets/lec-screens.mp4"></video></div>
+        <div class="lmedia" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="assets/lec-screens.jpg" data-src="assets/lec-screens.mp4"></video></div>
         <h3><button class="head" type="button" aria-expanded="false" aria-controls="lec-screens-b">
-          <span class="ix" aria-hidden="true">02</span>
           <span><span class="tagl">בתי ספר · מכינות · צבא <span class="fit">מתאים לכם</span></span><span class="ttl">מסכים והמוח המתבגר: בין התפתחות לניוון</span><span class="hook">איך ההתבגרות לצד מסכים משפיעה על הדור הצעיר, והאם אפשר לרתום את הטכנולוגיה לטובתנו?</span></span>
           <span class="pm" aria-hidden="true">+</span>
         </button></h3>
@@ -475,9 +482,8 @@ footer nav a:hover{color:var(--pale)}
       </article>
 
 <article class="lec rv" id="lec-perf" data-i="3" data-aud="org" data-title="פרפקציוניזם: כשטעות קטנה מרגישה כמו סכנה" data-need="אנשים טובים שנתקעים על פרטים קטנים, ומסתירים טעויות">
-        <div class="lmedia" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/lec-perf.jpg" data-src="assets/lec-perf.mp4"></video></div>
+        <div class="lmedia" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="assets/lec-perf.jpg" data-src="assets/lec-perf.mp4"></video></div>
         <h3><button class="head" type="button" aria-expanded="false" aria-controls="lec-perf-b">
-          <span class="ix" aria-hidden="true">03</span>
           <span><span class="tagl">ארגונים <span class="fit">מתאים לכם</span></span><span class="ttl">פרפקציוניזם: כשטעות קטנה מרגישה כמו סכנה</span><span class="hook">למה מייל של שתי שורות לוקח שעה?</span></span>
           <span class="pm" aria-hidden="true">+</span>
         </button></h3>
@@ -499,9 +505,8 @@ footer nav a:hover{color:var(--pale)}
       </article>
 
 <article class="lec rv" id="lec-expect" data-i="4" data-aud="unit mechina org" data-title="ציפיות ואכזבות: איך המוח מתעדכן" data-need="שינויים ואכזבות שמורידים את המוטיבציה, ורוצים להבין למה">
-        <div class="lmedia" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/lec-expect.jpg" data-src="assets/lec-expect.mp4"></video></div>
+        <div class="lmedia" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="assets/lec-expect.jpg" data-src="assets/lec-expect.mp4"></video></div>
         <h3><button class="head" type="button" aria-expanded="false" aria-controls="lec-expect-b">
-          <span class="ix" aria-hidden="true">04</span>
           <span><span class="tagl">צבא · מכינות · ארגונים <span class="fit">מתאים לכם</span></span><span class="ttl">ציפיות ואכזבות: איך המוח מתעדכן</span><span class="hook">מה המוח עושה כשציפינו להצלחה, והמציאות הפתיעה?</span></span>
           <span class="pm" aria-hidden="true">+</span>
         </button></h3>
@@ -582,7 +587,6 @@ footer nav a:hover{color:var(--pale)}
     </ul>
     <span class="rule rv" aria-hidden="true"></span>
     <div class="atext">
-      <p class="rv">בהרצאות אני הכי אוהב את השאלות. כשמישהו מרים יד ושואל "רגע, אז למה זה קורה לי?", אני יודע שההרצאה עבדה.</p>
       <p class="ethic rv">אין לי רישיון לטפל או לאבחן, ולכן אני מעביר הרצאות העשרה בלבד.</p>
     </div>
   </div>
@@ -716,6 +720,13 @@ footer nav a:hover{color:var(--pale)}
     });
   })();
 
+  /* ---------- clip posters: they wait until the brain dive has what it needs (or the page has loaded) ---------- */
+  function setPoster(v) { if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); } }
+  function posters() { if (posters.done) return; posters.done = 1; $$('.lenses video').forEach(setPoster); }
+  addEventListener('load', posters); setTimeout(posters, 4000);
+  var pio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { setPoster(e.target); pio.unobserve(e.target); } }); }, { rootMargin: '900px 0px' });
+  $$('.lmedia video[data-poster]').forEach(function (v) { pio.observe(v); });   /* lecture pictures: when you get near them */
+
   /* ---------- hero: a living film (Higgsfield, Kling 4.0). Scrolling dives into the glass brain, flies on
      through the dark centre of the neurons into a light, and the site itself emerges from that light ---------- */
   (function () {
@@ -735,27 +746,39 @@ footer nav a:hover{color:var(--pale)}
     if (reduce) { onBar(); return; }                      /* reduced motion: the still frame only, no pinning */
 
     /* the living loop: plays only while it is what you see */
-    var vis = true, under = false;
-    idle.src = (tall && idle.dataset.srcM) || idle.dataset.src;
+    var vis = true, under = false, idleOn = false;
     idle.addEventListener('playing', function () { idle.classList.add('on'); }, { once: true });
-    function play() { var q = idle.play(); if (q && q.catch) q.catch(function () {}); }
-    play();
+    function play() { if (!idleOn) return; var q = idle.play(); if (q && q.catch) q.catch(function () {}); }
+    function startIdle() { if (idleOn) return; idleOn = true; idle.src = (tall && idle.dataset.srcM) || idle.dataset.src; if (vis && !under) play(); }
+    setTimeout(startIdle, 3000);                          /* on a slow line the dive frames come first; the still is already there */
     new IntersectionObserver(function (es) { es.forEach(function (e) { vis = e.isIntersecting; if (vis && !under) play(); else idle.pause(); }); }).observe(stage);
 
-    /* the dive: 61 frames drawn on a canvas, cross-faded so the scroll feels continuous */
+    /* the dive: 61 frames drawn on a canvas, cross-faded so the scroll feels continuous.
+       On a slow line they arrive coarse to fine (every 16th frame, then every 8th, ...), a few at a time,
+       so the whole dive is there within the first few frames and only gets finer while you watch */
     hero.classList.add('pin'); pinned = true;
     var save = navigator.connection && navigator.connection.saveData;
-    var N = 61, dir = tall ? 'assets/dive-m/' : 'assets/dive/', imgs = [], ready = 0, started = false, ctx = cv.getContext('2d');
-    function load() {
-      if (started || save) return; started = true;
-      for (var i = 0; i < N; i++) (function (i) {
-        var im = new Image(); im.decoding = 'async';
-        im.onload = function () { var d = im.decode ? im.decode() : Promise.resolve(); d.catch(function () {}).then(function () { if (++ready === N) draw(); }); };
-        im.src = dir + (i < 10 ? '0' : '') + i + '.webp'; imgs[i] = im;
-      })(i);
+    var N = 61, dir = tall ? 'assets/dive-m/' : 'assets/dive/', imgs = [], ok = [], ctx = cv.getContext('2d');
+    var order = [], seen = {}, BASE = [0, 16, 32, 48, 60];
+    [N - 1].concat([0]).forEach(function (i) { order.push(i); seen[i] = 1; });
+    for (var st = 32; st >= 1; st >>= 1) for (var k = 0; k < N; k += st) if (!seen[k]) { order.push(k); seen[k] = 1; }
+    var mode = 'film', base = false, q = 0, busy = 0;      /* film: the slow push on the loop until the frames are in */
+    function next() {
+      while (busy < (q < BASE.length ? BASE.length : 3) && q < order.length) (function (i) {
+        busy++; var im = new Image(); im.decoding = 'async'; imgs[i] = im;
+        function done(good) {
+          busy--; if (good) ok[i] = true;
+          base = BASE.every(function (b) { return ok[b]; });
+          if (base) { startIdle(); posters(); }
+          if (mode === 'frames' || base) draw();          /* a new frame only makes the picture finer, never jumps */
+          next();
+        }
+        im.onload = function () { var d = im.decode ? im.decode() : Promise.resolve(); d.then(function () { done(true); }, function () { done(true); }); };
+        im.onerror = function () { done(false); };
+        im.src = dir + (i < 10 ? '0' : '') + i + '.webp';
+      })(order[q++]);
     }
-    addEventListener('load', function () { setTimeout(load, 400); });
-    addEventListener('scroll', load, { passive: true, once: true });
+    if (!save) next(); else startIdle();
 
     function cover(im, a) {
       var iw = im.naturalWidth, ih = im.naturalHeight; if (!iw) return;
@@ -776,14 +799,20 @@ footer nav a:hover{color:var(--pale)}
 
       /* past the last frame the camera keeps flying into the dark centre of the neurons */
       var z = r * r, zoom = z ? 'scale(' + (1 + z * 1.7) + ')' : '';
-      if (ready === N) {
-        var f = Math.min(1, d / .94) * (N - 1), i = Math.floor(f), t = f - i;
-        cover(imgs[i], 1); if (t > .002 && imgs[i + 1]) cover(imgs[i + 1], t); ctx.globalAlpha = 1;
+      /* switch from the push to the frames only where it cannot show: at the top, or once the light covers everything */
+      if (mode === 'film' && base && (d < .01 || r > .8)) mode = 'frames';
+      if (mode === 'frames') {
+        var f = Math.min(1, d / .94) * (N - 1), a = Math.floor(f), b = Math.ceil(f);
+        while (a > 0 && !ok[a]) a--;                       /* nearest frames that have arrived on either side */
+        while (b < N - 1 && !ok[b]) b++;
+        if (!ok[a]) a = b; if (!ok[b]) b = a;
+        var t = b > a ? (f - a) / (b - a) : 0;
+        cover(imgs[a], 1); if (t > .002) cover(imgs[b], t); ctx.globalAlpha = 1;
         cv.classList.toggle('on', d > .004); cv.style.transform = zoom; film.style.transform = '';
       } else {
         var e = d * d * (3 - 2 * d); film.style.transform = (e || z) ? 'scale(' + (1 + e * 1.5) * (1 + z * 1.7) + ')' : '';   /* until the frames arrive: a slow push */
       }
-      var u = ready === N && d > .02;                      /* the frames cover the loop: let it rest */
+      var u = mode === 'frames' && d > .02;                      /* the frames cover the loop: let it rest */
       if (u !== under) { under = u; if (under) idle.pause(); else if (vis) play(); }
 
       /* a light opens in that centre and grows until it is the page itself */

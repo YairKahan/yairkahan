@@ -926,12 +926,7 @@ footer nav a:hover{color:var(--pale)}
   }
   function compose(animate) {
     var b = $('#mBubble'), res = $('#mRes'), openB = $('#mOpen');
-    var lines = [FIRST + ', אשמח לדבר', 'שמי ..., תפקיד: ...'];
-    if (aud) lines.push('מסגרת: ' + AUD[aud]);
-    if (pick && pick !== 'other') { lines.push('מה שמעסיק אותנו: ' + pick.dataset.need); lines.push('מתעניינים בהרצאה "' + pick.dataset.title + '"'); }
-    else lines.push('מה שמעסיק אותנו: ...');
-    lines.push('מועד משוער: ...');
-    var text = lines.join('\n');
+    var text = FIRST + ', אשמח לדבר';                     /* his words only, nothing to fill in */
     $('#mSend').href = waUrl(text); b.dataset.text = text;
     if (animate) type(b, text); else { clearInterval(tw); b.classList.remove('typing'); b.textContent = text; }
     res.hidden = !pick;

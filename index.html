@@ -751,8 +751,10 @@ footer nav a:hover{color:var(--pale)}
     [N - 1].concat([0]).forEach(function (i) { order.push(i); seen[i] = 1; });
     for (var st = 32; st >= 1; st >>= 1) for (var k = 0; k < N; k += st) if (!seen[k]) { order.push(k); seen[k] = 1; }
     var mode = 'film', base = false, q = 0, busy = 0;      /* film: the slow push on the loop until the frames are in */
+    var loaded = document.readyState === 'complete';       /* the in-between frames wait for the page load, so it does not spin */
+    addEventListener('load', function () { loaded = true; next(); });
     function next() {
-      while (busy < (q < BASE.length ? BASE.length : 3) && q < order.length) (function (i) {
+      while (busy < (q < BASE.length ? BASE.length : 3) && q < order.length && (q < BASE.length || loaded)) (function (i) {
         busy++; var im = new Image(); im.decoding = 'async'; imgs[i] = im;
         function done(good) {
           busy--; if (good) ok[i] = true;

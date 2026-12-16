@@ -279,8 +279,8 @@ html[data-theme="dark"] .seg input:checked+span{color:#0F1214}
 #about{text-align:center}
 .me{width:clamp(150px,14vw,180px);aspect-ratio:1/1;margin:0 auto 20px;border-radius:50%;overflow:hidden;background:#DCE4EC;box-shadow:0 0 0 10px var(--band)}
 .me img{display:block;width:100%;height:100%;object-fit:cover}
-.creds{list-style:none;display:grid;gap:4px;margin:14px auto 0;max-width:40em;font-weight:700;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:var(--sig);letter-spacing:-.2px}
-.creds li{text-wrap:balance}
+/* the introduction continues the heading as one sentence */
+.abio{font-size:clamp(19px,1.95vw,24px);line-height:1.7;color:var(--ink);max-width:31em;margin:14px auto 0;text-wrap:pretty}
 .atext p{font-size:clamp(19px,1.95vw,24px);line-height:1.75;color:var(--ink);max-width:31em;margin:0 auto 14px;text-wrap:pretty}
 .atext .ethic{font-size:16px;color:var(--muted);margin-top:14px}
 /* phones: the three clips become a row you can swipe (two in view, the third peeks in) */
@@ -579,12 +579,7 @@ footer nav a:hover{color:var(--pale)}
   <div class="wrap">
 <figure class="me rv"><img src="assets/yair.jpg" alt="יאיר כהאן" width="720" height="720" loading="lazy" decoding="async"></figure>
     <h2 class="t rv">נעים להכיר, אני יאיר</h2>
-    <ul class="creds">
-      <li class="rv" data-n="01">תואר ראשון במדעי המוח ופסיכולוגיה, אוניברסיטת בן גוריון</li>
-      <li class="rv" data-n="02">סטודנט לתואר שני בנוירופסיכולוגיה קלינית שיקומית, האוניברסיטה העברית</li>
-      <li class="rv" data-n="03"><span>חוקר עדכון ציפיות ודיכאון במעבדת <bdi lang="en">EEG</bdi></span></li>
-      <li class="rv" data-n="04">סרן במילואים</li>
-    </ul>
+    <p class="abio rv">בוגר תואר ראשון במדעי המוח ופסיכולוגיה באוניברסיטת בן גוריון, בלימודי תואר שני בנוירופסיכולוגיה קלינית שיקומית באוניברסיטה העברית, חוקר עדכון ציפיות ודיכאון במעבדת <bdi lang="en">EEG</bdi>, ומעביר הרצאות על המוח והנפש שלנו בשפה פשוטה ומבוססת מחקר עדכני.</p>
     <span class="rule rv" aria-hidden="true"></span>
     <div class="atext">
       <p class="ethic rv">אין לי רישיון לטפל או לאבחן, ולכן אני מעביר הרצאות העשרה בלבד.</p>
